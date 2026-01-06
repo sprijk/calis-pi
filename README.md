@@ -23,22 +23,22 @@ Deze repository bevat documentatie en configuratie voor onze Raspberry Pi 5 home
 
 Als je verbonden bent met het Ziggo WiFi netwerk, kun je de Pi bereiken op:
 
-| Verbinding | IP-adres |
-|------------|----------|
-| Ethernet | 192.168.178.143 |
-| WiFi | 192.168.178.145 |
+| Verbinding | IP-adres | Status |
+|------------|----------|--------|
+| WiFi | 192.168.178.145 | Actief (primair) |
+| Ethernet | 192.168.178.143 | Niet aangesloten |
 
 **SSH verbinding:**
 ```bash
-ssh pi@192.168.178.143
+ssh pi@192.168.178.145
 ```
 
 ### Web Interfaces
 
 | Service | URL | Beschrijving |
 |---------|-----|--------------|
-| Home Assistant | http://192.168.178.143:8123 | Domotica dashboard |
-| ESPHome | http://192.168.178.143:6052 | ESP device management |
+| Home Assistant | http://192.168.178.145:8123 | Domotica dashboard |
+| ESPHome | http://192.168.178.145:6052 | ESP device management |
 
 ## Handige Commando's
 
