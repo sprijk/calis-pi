@@ -1,0 +1,14 @@
+# Backups (kunnen gevoelige data bevatten)
+backups/
+
+# Claude local settings
+.claude/
+
+# Secrets
+*.pem
+*.key
+secrets.yaml
+.env
+
+# OS
+.DS_Store
