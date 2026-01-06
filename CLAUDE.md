@@ -77,12 +77,6 @@ docker stop esphome
 docker logs -f esphome
 ```
 
-### Enphase Envoy (Zonnepanelen)
-Twee Envoys beschikbaar in het netwerk:
-- 192.168.178.104 (SN: 122230052082, met meter)
-- 192.168.178.190 (SN: 121904077051, zonder meter)
-- Firmware: D8.3.5167 (vereist Enphase Cloud credentials)
-
 ## OS Informatie
 
 - OS: Debian GNU/Linux 13 (trixie) 64-bit

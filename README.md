@@ -8,7 +8,6 @@ Deze repository bevat documentatie en configuratie voor onze Raspberry Pi 5 home
 
 - **Home Assistant** - Domotica platform met HACS
 - **ESPHome** - DIY sensor en device management
-- **WireGuard VPN** - Veilige remote toegang
 - **Docker** - Container management
 
 ## Hardware
@@ -18,19 +17,59 @@ Deze repository bevat documentatie en configuratie voor onze Raspberry Pi 5 home
 - Transcend 512GB NVMe SSD
 - Boot vanaf NVMe (geen SD-kaart)
 
+## Verbinden met de Pi
+
+### Vanuit het thuisnetwerk (Ziggo 192.168.178.x)
+
+Als je verbonden bent met het Ziggo WiFi netwerk, kun je de Pi bereiken op:
+
+| Verbinding | IP-adres |
+|------------|----------|
+| Ethernet | 192.168.178.143 |
+| WiFi | 192.168.178.145 |
+
+**SSH verbinding:**
+```bash
+ssh pi@192.168.178.143
+```
+
+### Web Interfaces
+
+| Service | URL | Beschrijving |
+|---------|-----|--------------|
+| Home Assistant | http://192.168.178.143:8123 | Domotica dashboard |
+| ESPHome | http://192.168.178.143:6052 | ESP device management |
+
+## Handige Commando's
+
+Na het inloggen via SSH:
+
+```bash
+# Bekijk draaiende containers
+docker ps
+
+# Home Assistant logs bekijken
+docker logs -f homeassistant
+
+# ESPHome logs bekijken
+docker logs -f esphome
+
+# Home Assistant herstarten
+docker restart homeassistant
+
+# Systeem status
+lsblk              # Schijven bekijken
+df -h              # Schijfruimte
+free -h            # Geheugen
+```
+
 ## Documentatie
 
-Zie [CLAUDE.md](CLAUDE.md) voor gedetailleerde configuratie en commando's.
+Zie [CLAUDE.md](CLAUDE.md) voor gedetailleerde technische configuratie.
 
-## Toegang
+## Toekomstige Plannen
 
-De Pi is bereikbaar via:
-- Lokaal netwerk (Ziggo)
-- WireGuard VPN
-
-## Services
-
-| Service | Poort | Beschrijving |
-|---------|-------|--------------|
-| Home Assistant | 8123 | Domotica dashboard |
-| ESPHome | 6052 | ESP device management |
+- [ ] **VPN server** - Voor familieleden om veilig op afstand te verbinden
+- [ ] **Externe toegang Home Assistant** - Via Cloudflare Tunnel of port forwarding door de Ziggo router
+- [ ] **Backup strategie** - Automatische backups van configuratie
+- [ ] **Monitoring** - Prometheus/Grafana voor systeem monitoring
